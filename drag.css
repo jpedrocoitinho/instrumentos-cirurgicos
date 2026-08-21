@@ -1,0 +1,47 @@
+.timeline {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  scroll-behavior: smooth;
+}
+
+.timeline.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.timeline.dragging .era-card {
+  pointer-events: none;
+}
+
+.quiz-progress {
+  margin: 18px 0 26px;
+  color: #8edbcf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.quiz-stage {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.42s ease, transform 0.42s ease;
+}
+
+.quiz-stage.quiz-leaving {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+.quiz-stage.quiz-entering {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.answers button:disabled { cursor: default; }
+.answer-text { text-align: left; }
+.restart-quiz { grid-column: 1 / -1; justify-self: center; width: min(100%, 320px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-stage { transition: none; }
+}
